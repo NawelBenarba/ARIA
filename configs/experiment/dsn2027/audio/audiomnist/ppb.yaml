@@ -1,0 +1,14 @@
+# @package _global_
+
+defaults:
+  - /experiment/dsn2027/audio/audiomnist/pruning_oneshot.yaml
+  - override /method/hyperparameters/client/defense: ppb.yaml
+
+method:
+  pruning:
+    algorithm: l1_unstructured
+
+hydra:
+  sweeper:
+    params:
+      method.pruning.algorithm: l1_unstructured

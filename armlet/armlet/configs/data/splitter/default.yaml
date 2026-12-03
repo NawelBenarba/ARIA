@@ -1,0 +1,18 @@
+defaults:
+  - distribution: iid.yaml
+
+_target_: armlet.data.splitter.ArmletDataSplitter
+
+keep_test: true
+keep_val: false
+
+server_test: true
+server_val: false
+server_union: false
+server_split: 0.0
+server_val_split: 0.0
+
+client_split: 0.0
+client_val_split: 0.0
+
+uniform_test: false

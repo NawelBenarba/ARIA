@@ -1,0 +1,9 @@
+# @package _global_
+
+defaults:
+  - /experiment/dsn2027/audio/audiomnist/pruning_oneshot.yaml
+
+method:
+  pruning:
+    strategy: agp
+    total_iteration: 5

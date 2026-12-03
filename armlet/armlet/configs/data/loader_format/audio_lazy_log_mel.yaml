@@ -1,0 +1,25 @@
+_target_: armlet.data.processing.format_conversion.convert_lazy_audio_to_data_loaders
+
+sample_rate: 16000
+num_samples: 16000
+allow_resample: True
+allow_multichannel_to_mono: True
+
+transforms:
+  - _target_: armlet.data.processing.transforms.WaveformNormalizer
+    normalization: peak
+  - _target_: torchaudio.transforms.MelSpectrogram
+    sample_rate: ${data.loader_format.sample_rate}
+    n_fft: 400
+    win_length: 400
+    hop_length: 160
+    f_min: 20.0
+    f_max: 8000.0
+    n_mels: 64
+    power: 2.0
+  - _target_: torchaudio.transforms.AmplitudeToDB
+    stype: power
+    top_db: 80.0
+
+num_workers: 4
+pin_memory: True

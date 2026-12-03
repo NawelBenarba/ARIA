@@ -1,0 +1,3 @@
+static: True
+load_dir: ./datasets/${data.dataset.dataset_name}/FL_after_processing
+is_processed_data: True

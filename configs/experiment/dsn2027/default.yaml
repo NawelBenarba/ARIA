@@ -1,0 +1,49 @@
+# @package _global_
+
+defaults:
+  - /method/hyperparameters/attack: shokri_aria.yaml
+  - override /data/splitter: shadow.yaml
+  - override /data/splitter/distribution: iid.yaml
+  - override /eval: multiclass_fluke.yaml
+  - override /save: last_round.yaml
+  - override /logger: aria.yaml
+  - override /hydra: no_pruning.yaml
+  - override /exp: gpu.yaml
+
+exp:
+  seed: 1
+
+paths:
+  data_dir: path/to/data_dir
+
+protocol:
+  n_clients: 1
+
+data:
+  splitter:
+    shadow_perc: 0.5
+
+method:
+  hyperparameters:
+    client:
+      local_epochs: 1
+    attack:
+      attack_client_side: False
+      attack_server_side: True
+      eval:
+        eval_min_epoch: 1
+
+eval:
+  pre_fit: false
+  post_fit: false
+  locals: false
+  server: true
+
+logger:
+  comm_costs_tracker:
+    track_every: 1
+
+#hydra:
+#  sweeper:
+#    params:
+#      exp.seed: 1,2,3,4,5

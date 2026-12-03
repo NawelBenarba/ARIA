@@ -1,0 +1,12 @@
+# @package _global_
+defaults:
+  - /method/hyperparameters/data_selection: random.yaml
+
+method:
+  _target_: armlet.FL_pipeline.data_selection.FL_algorithms.DataSelectionCentralizedFL
+
+  hyperparameters:
+    data_selection:
+      client:
+        sampling_perc: 0.5
+        select_every: 1

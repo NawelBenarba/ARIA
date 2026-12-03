@@ -1,0 +1,8 @@
+dataset_name: VoxCeleb
+_target_: armlet.data.dataset.audio.load_${data.dataset.dataset_name}_dataset
+path: ${paths.data_dir}/${data.dataset.dataset_name}/raw_data
+num_classes: 1251
+
+train_size: 0.8
+val_size: 0.1
+test_size: 0.1

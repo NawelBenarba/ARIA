@@ -1,0 +1,30 @@
+# @package _global_
+
+defaults:
+  - /experiment/dsn2027/audio/audiomnist/no_pruning.yaml
+  - /method/hyperparameters/client/defense: no_defense.yaml
+  - /method/pruning: default.yaml
+  - /method/resume: outputs_ML.yaml
+  - override /save: no_model_saving.yaml
+  - override /hydra: pruning.yaml
+
+method:
+  _target_: src.pipeline.AriaMLPipeline
+  output_dir: ${paths.output_dir}
+
+  pruning:
+    strategy: oneshot
+    sparsity: 0.5
+    epochs: ${protocol.n_rounds}
+
+  hyperparameters:
+    attack:
+      attack_train:
+        save_model: False
+        load_model: True
+        load_path: ./outputs/dataset=${data.dataset.dataset_name}/scenario=ML/method=no_pruning/exp_seed=${exp.seed}/models/attack_model.pth
+
+hydra:
+  sweeper:
+    params:
+      method.pruning.algorithm: l1_unstructured, l1_structured, l2_structured

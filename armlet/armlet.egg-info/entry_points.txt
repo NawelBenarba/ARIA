@@ -1,0 +1,2 @@
+[console_scripts]
+armlet = armlet.run:main

@@ -1,0 +1,35 @@
+# @package _global_
+
+defaults:
+  - /experiment/dsn2027/image/default.yaml
+  - override /data/processing: fairface.yaml
+  - override /data/dataset: image/fairface.yaml
+  - override /method/hyperparameters/client/optimizer: sgd.yaml
+  - override /method/hyperparameters/client/scheduler: cosine_lr_ML.yaml
+  - override /eval: binary_only_global.yaml
+  - override /method/hyperparameters/attack: shokri_celeba.yaml
+
+exp:
+  seed: 1
+  
+data:
+  seed: 606  # data seed (split/shuffling), distinct per dataset
+  dataset:
+    sensitive_attributes: []
+
+protocol:
+  n_rounds: 75
+
+method:
+  hyperparameters:
+
+    client: 
+      batch_size: 128
+      optimizer:
+        lr: 0.001
+        weight_decay: 0.0005
+
+#hydra:
+#  sweeper:
+#    params:
+#      exp.seed: 1,2,3,4,5

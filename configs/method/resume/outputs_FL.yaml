@@ -1,0 +1,1 @@
+path: ./outputs/dataset=${data.dataset.dataset_name}/scenario=FL/method=no_pruning/exp_seed=${exp.seed}/models

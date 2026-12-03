@@ -1,0 +1,40 @@
+# @package _global_
+# Shokri MIA on CelebA: overrides on top of ARMLET's generic shokri.yaml
+
+defaults:
+  - /method/hyperparameters/attack/shokri.yaml
+
+method:
+  hyperparameters:
+    attack:
+
+      # Shadow model: same architecture (VGG11) and number of classes as the target,
+      # taken from method.hyperparameters.model. Its optimizer and scheduler are the
+      # client's (method.hyperparameters.client.optimizer / scheduler), not set here.
+      shadow_train:
+        n_shadow_models: 3
+        n_epochs: 30
+        print_every: 10
+
+      attack_train:
+        save_model: True
+        save_dir: ${paths.output_dir}/models
+
+        n_epochs: 30
+        print_every: 10
+
+        batch_size: 1024
+        val_split: 0.0033 # ~300 samples of the 91 170 attack samples (shadow train + shadow test)
+
+        model:
+          _target_: armlet.attack.net.AttackMLP
+          hidden_size: 128
+          out_classes: 1
+
+        optimizer:
+          _target_: torch.optim.Adam
+          lr: 0.01
+          weight_decay: 0.0
+
+        loss:
+          _target_: torch.nn.BCEWithLogitsLoss

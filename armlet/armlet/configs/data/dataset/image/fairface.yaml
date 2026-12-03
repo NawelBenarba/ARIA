@@ -1,0 +1,4 @@
+dataset_name: FairFace
+_target_: armlet.data.dataset.image.load_${data.dataset.dataset_name}_dataset
+path: ${paths.data_dir}/${data.dataset.dataset_name}/raw_data
+sensitive_attributes: ['age', 'race']

@@ -1,0 +1,6 @@
+run:
+  dir: ${paths.root_dir}/outputs/dataset=${data.dataset.dataset_name}/scenario=FL/method=FedLTH/exp_seed=${exp.seed}
+
+sweep:
+  dir: ${paths.root_dir}/outputs/dataset=${data.dataset.dataset_name}/scenario=FL/
+  subdir: method=FedLTH/exp_seed=${exp.seed}

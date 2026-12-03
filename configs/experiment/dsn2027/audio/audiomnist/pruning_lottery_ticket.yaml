@@ -1,0 +1,8 @@
+# @package _global_
+
+defaults:
+  - /experiment/dsn2027/audio/audiomnist/pruning_iterative.yaml
+
+method:
+  pruning:
+    strategy: lottery_ticket

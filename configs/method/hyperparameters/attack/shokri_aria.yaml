@@ -1,0 +1,35 @@
+# @package _global_
+
+defaults:
+  - /method/hyperparameters/attack/shokri.yaml
+
+method:
+  hyperparameters:
+    attack:
+
+      shadow_train:
+        n_shadow_models: 3
+        n_epochs: 30
+        print_every: 10
+
+      attack_train:
+
+        save_model: True
+        save_dir: ${paths.output_dir}/models
+
+        n_epochs: 30
+        batch_size: 1024
+        val_split: 0.1
+
+        model:
+          _target_: armlet.attack.net.AttackMLP
+          hidden_size: 128
+          out_classes: 1
+
+        optimizer:
+          _target_: torch.optim.Adam
+          lr: 0.01
+          weight_decay: 0.0
+
+        loss:
+          _target_: torch.nn.BCEWithLogitsLoss

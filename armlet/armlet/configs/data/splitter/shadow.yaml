@@ -1,0 +1,5 @@
+defaults:
+  - server_union_clients.yaml
+
+_target_: armlet.attack.splitter.ShadowDataSplitter
+shadow_perc: 0.5

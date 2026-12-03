@@ -1,0 +1,8 @@
+armlet==0.3.3
+
+#for pruning
+nni==2.6
+torch-pruning==1.5.2
+
+#for resnet_tabular
+rtdl_revisiting_models==0.0.2

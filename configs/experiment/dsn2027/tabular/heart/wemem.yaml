@@ -1,0 +1,22 @@
+# @package _global_
+# WeMeM (Shang et al., NDSS 2025): lottery ticket pruning without rewinding (L1 unstructured),
+# fine-tuned with the WeMeM defense (configs/method/hyperparameters/client/defense/wemem.yaml)
+
+defaults:
+  - /experiment/dsn2027/tabular/heart/pruning_lottery_ticket.yaml
+  - override /method/hyperparameters/client/defense: wemem.yaml
+
+method:
+  pruning:
+    strategy: lottery_ticket_no_rewind
+    algorithm: l1_unstructured
+  hyperparameters:
+    client:
+      defense:
+        mem_thre: 0.5000
+
+hydra:
+  sweeper:
+    params:
+      method.pruning.algorithm: l1_unstructured
+      #exp.seed: 1,2,3,4,5 # inherited from no_pruning

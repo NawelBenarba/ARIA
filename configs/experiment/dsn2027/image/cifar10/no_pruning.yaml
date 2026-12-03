@@ -1,0 +1,35 @@
+# @package _global_
+
+defaults:
+  - /experiment/dsn2027/image/default.yaml
+  - override /data/processing: cifar_10.yaml
+  - override /data/dataset: image/cifar_10.yaml
+  - override /method/hyperparameters/client/optimizer: sgd.yaml 
+  - override /eval: multiclass.yaml
+  - override /method/hyperparameters/attack: shokri_celeba.yaml
+
+exp:
+  seed: 1
+  
+data:
+  seed: 505  # data seed (split/shuffling), distinct per dataset
+
+protocol:
+  n_rounds: 75
+
+method:
+  hyperparameters:
+
+    client: 
+      batch_size: 64
+      optimizer:
+        lr: 0.01
+        weight_decay: 0.0005
+        momentum: 0.9
+      loss:
+        _target_: torch.nn.CrossEntropyLoss
+
+#hydra:
+#  sweeper:
+#    params:
+#      exp.seed: 1,2,3,4,5

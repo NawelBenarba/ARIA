@@ -1,0 +1,10 @@
+defaults:
+  - dataset: tabular/dc.yaml
+  - splitter: server_union_clients.yaml
+  - processing: tabular.yaml
+  - others: default
+  #- cleaning: remove_mv.yaml
+  #- loading: static.yaml
+  #- saving: after_processing.yaml
+
+seed: 42

@@ -1,0 +1,16 @@
+# @package _global_
+# In  addition to the configuration of pruning_oneshot.yaml, change the strategy, the number of epochs and total_iteration
+
+defaults:
+  - /experiment/dsn2027/tabular/purchase/pruning_oneshot.yaml
+
+method:
+  pruning:
+    strategy: agp
+    total_iteration: 5
+
+#hydra:
+#  sweeper:
+#    params:
+#      method.pruning.algorithm: l1_unstructured, l1_structured, l2_structured # herited from pruning_oneshot
+#      exp.seed: 1,2,3,4,5 # inherited from no_pruning

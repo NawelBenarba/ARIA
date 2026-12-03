@@ -1,0 +1,24 @@
+# @package _global_
+defaults:
+  - /experiment/dsn2027/tabular/location/no_pruning.yaml
+  - override /hydra: selena.yaml
+  - _self_
+
+protocol:
+  n_rounds: 30 # Student epochs.
+
+method:
+  _target_: src.defense.ML.selena.SelenaPipeline
+  output_dir: ${paths.output_dir}
+  hyperparameters:
+    attack:
+      attack_train:
+        save_model: false
+  selena:
+    k: 25
+    l: 10
+    teacher_epochs: 30
+
+save:
+  path: ${paths.output_dir}/models
+  global_only: true

@@ -1,0 +1,8 @@
+# This file covers the whole pruning logic (oneshot - iterative - LTH)
+# It's inherited in the experiments files
+
+pruner_name: ${method.pruning.strategy}_${method.pruning.algorithm}   # used in the output directory name
+algorithm: l1_structured
+strategy: oneshot
+sparsity: 0.5       # final fraction of filters/neurons pruned in each Conv2d/Linear layer
+epochs: 10          # fine-tuning epochs after each pruning step

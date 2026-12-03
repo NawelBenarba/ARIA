@@ -1,0 +1,151 @@
+armlet:
+  mode: federation
+paths:
+  root_dir: .
+  data_dir: ../../ARMLET/armlet/datasets
+  output_dir: ${hydra:runtime.output_dir}
+data:
+  dataset:
+    dataset_name: FairFace
+    _target_: armlet.data.dataset.image.load_${data.dataset.dataset_name}_dataset
+    path: ${paths.data_dir}/${data.dataset.dataset_name}/raw_data
+    sensitive_attributes: []
+  splitter:
+    distribution:
+      _target_: armlet.data.splitter.ArmletDataSplitter.iid
+    _target_: armlet.attack.splitter.ShadowDataSplitter
+    keep_test: false
+    keep_val: false
+    server_test: false
+    server_val: false
+    server_union: true
+    server_split: 0.0
+    server_val_split: 0.0
+    client_split: 0.2
+    client_val_split: 0.5
+    uniform_test: false
+    shadow_perc: 0.5
+  processing:
+    conversion_to_num:
+      _target_: armlet.data.processing.format_conversion.convert_bool_and_cat_to_num
+      _apply_directly_to_subdata_: true
+    normalization:
+      _target_: armlet.data.processing.normalization.normalization_pipeline
+      _apply_directly_to_subdata_: false
+      cols_to_exclude: ${concat:${data.dataset.sensitive_attributes},["image_path"]}
+    preprocess_image_data:
+      _target_: armlet.data.processing.image.preprocess_image_data
+      _apply_directly_to_subdata_: true
+      dynamic_data_loading: true
+      sensitive_attributes: ${data.dataset.sensitive_attributes}
+      transforms:
+      - _target_: torchvision.transforms.Resize
+        size:
+        - 64
+        - 64
+      - _target_: torchvision.transforms.ToTensor
+      - _target_: torchvision.transforms.Normalize
+        mean:
+        - 0.5
+        - 0.5
+        - 0.5
+        std:
+        - 0.5
+        - 0.5
+        - 0.5
+  others:
+    sampling_perc: 1.0
+  seed: 606
+  loading:
+    static: true
+    load_dir: ./datasets/${data.dataset.dataset_name}/ML_after_processing
+    is_processed_data: true
+exp:
+  device: cuda
+  seed: 1
+  inmemory: true
+  train: true
+protocol:
+  eligible_perc: 1.0
+  n_clients: 1
+  n_rounds: 75
+method:
+  hyperparameters:
+    client:
+      optimizer:
+        name: SGD
+        lr: 0.001
+        weight_decay: 0.0005
+      scheduler:
+        name: CosineAnnealingLR
+        T_max: ${protocol.n_rounds}
+        eta_min: 1.0e-06
+      batch_size: 128
+      local_epochs: 1
+      loss:
+        _target_: torch.nn.BCEWithLogitsLoss
+    server:
+      weighted: true
+      loss: ${method.hyperparameters.client.loss}
+    model:
+      _target_: armlet.utils.net.VGG11
+      input_size: null
+      num_classes: null
+    attack:
+      _target_: armlet.attack.mia.shokri.ShokriMIA
+      attack_client_side: false
+      attack_server_side: true
+      eval:
+        _target_: armlet.attack.evaluator.MIAEvaluator
+        eval_every: 1
+        eval_min_epoch: 1
+        tpr_fpr: 0.001
+        best_balanced_asr: false
+        delta_metrics: false
+      shadow_train:
+        n_shadow_models: 3
+        n_epochs: 30
+        print_every: 10
+      attack_train:
+        save_model: true
+        save_dir: ${paths.output_dir}/models
+        load_model: false
+        load_path: null
+        top_k: false
+        n_class_top_k: 1
+        n_epochs: 30
+        print_every: 10
+        batch_size: 1024
+        num_workers: 0
+        val_split: 0.0033
+        model:
+          _target_: armlet.attack.net.AttackMLP
+          hidden_size: 128
+          out_classes: 1
+        optimizer:
+          _target_: torch.optim.Adam
+          lr: 0.01
+          weight_decay: 0.0
+        loss:
+          _target_: torch.nn.BCEWithLogitsLoss
+  _target_: armlet.FL_pipeline.FL_algorithms.ArmletCentralizedFL
+eval:
+  _target_: armlet.eval.evaluators.MultiCriteriaBinaryClassEval
+  eval_every: 1
+  sensitive_attributes: ${data.dataset.sensitive_attributes}
+  pre_fit: false
+  post_fit: false
+  locals: false
+  server: true
+  metrics:
+    fairness: armlet.eval.metrics.BinaryFairnessMetrics
+logger:
+  _target_: src.utils.logger.AriaLog
+  comm_costs_tracker:
+    track_every: 1
+    clients_at_end_fit: true
+    server_at_start_round: false
+save:
+  path: ${paths.output_dir}/models
+  save_every: ${protocol.n_rounds}
+  global_only: false

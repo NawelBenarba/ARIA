@@ -1,0 +1,44 @@
+# @package _global_
+
+defaults:
+  - /experiment/dsn2027/tabular/default.yaml
+  - override /data/processing: purchase.yaml
+  - override /data/dataset: tabular/purchase.yaml
+  - override /method/hyperparameters/client/optimizer: adam.yaml
+  - override /eval: multiclass.yaml
+  - override /method/hyperparameters/attack: shokri_celeba.yaml
+
+
+exp:
+  seed: 1
+
+data:
+  seed: 909  # data seed (split/shuffling), distinct per dataset
+
+protocol:
+  n_rounds: 70
+
+method:
+  hyperparameters:
+
+    model:
+      n_blocks: 7
+      d_block: 128
+      d_hidden_multiplier: 3.0538089095010914
+      dropout1: 0.17291550895115176
+      dropout2: 0.18621727480680597
+
+    client: 
+      batch_size: 64
+      optimizer:
+        lr: 0.001
+        weight_decay: 0.0001
+      scheduler:
+        gamma: 0.96
+      loss:
+        _target_: armlet.utils.custom_loss.IntegerCrossEntropyLoss
+
+#hydra:
+#  sweeper:
+#    params:
+#      exp.seed: 1,2,3,4,5

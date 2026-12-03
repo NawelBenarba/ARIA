@@ -1,0 +1,19 @@
+pruning:
+  start_ratio: 0.2
+  end_ratio: 0.4
+  channel_sparsity: 0.2
+  speed: 0.2
+  min_increase: 0.05
+
+lr:
+  initial_lr: 0.02
+  min_lr: 0.001
+  decrease_rate: 0.1
+  decrease_frequency: 2
+
+max_sp_rounds: 2
+prune_threshold: 0.5
+prune_step: 2
+
+metric: accuracy
+metric_drop_threshold: 0.05

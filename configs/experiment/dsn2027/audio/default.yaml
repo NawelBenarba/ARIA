@@ -1,0 +1,21 @@
+# @package _global_
+
+defaults:
+  - /experiment/dsn2027/default.yaml
+  - /data/loader_format: audio_lazy.yaml
+  - override /data/processing: audio_lazy.yaml
+  - override /method/hyperparameters/model: m18.yaml
+
+data:
+
+  dataset:
+    # custom train/val/split in the dataset loading py file
+    train_size: 0.8
+    test_size: 0.1
+    val_size: 0.1
+
+  splitter:
+    keep_test: true
+    keep_val: true
+    client_split: 0.0
+    client_val_split: 0.0

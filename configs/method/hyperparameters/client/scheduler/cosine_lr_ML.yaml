@@ -1,0 +1,5 @@
+# Cosine annealing over the whole training: T_max = number of scheduler steps.
+# The client scheduler steps once per local epoch: n_rounds steps when local_epochs = 1
+name: CosineAnnealingLR
+T_max: ${protocol.n_rounds}
+eta_min: 0.000001

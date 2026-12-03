@@ -1,0 +1,6 @@
+# ARIA Defense Config — No Defense
+# ====================================================
+# Standard cross-entropy fine-tuning — no privacy defense applied.
+# Use this as the no_defense to compare against defended variants.
+
+name: no_defense

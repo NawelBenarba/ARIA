@@ -1,0 +1,14 @@
+# @package method.hyperparameters
+
+defaults:
+  - default.yaml
+
+model:
+  _target_: armlet.utils.net.AudioCNN
+  n_mels: 64
+  dropout: 0.3
+  gn_groups: 8
+
+client:
+  loss:
+    _target_: torch.nn.CrossEntropyLoss

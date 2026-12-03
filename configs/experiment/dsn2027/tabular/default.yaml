@@ -1,0 +1,6 @@
+# @package _global_
+# the image/default.yaml file contains the generic, common configuration for tabular datasets
+
+defaults:
+  - /experiment/dsn2027/default.yaml
+  - override /method/hyperparameters/model: resnet_tabular.yaml

@@ -1,0 +1,3 @@
+path: ${paths.output_dir}/models
+save_every: 1
+global_only: false

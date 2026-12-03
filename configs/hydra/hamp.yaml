@@ -1,0 +1,6 @@
+run:
+  dir: ${paths.root_dir}/outputs/dataset=${data.dataset.dataset_name}/scenario=ML/method=hamp/exp_seed=${exp.seed}
+
+sweep:
+  dir: ${paths.root_dir}/outputs/dataset=${data.dataset.dataset_name}/scenario=ML/
+  subdir: method=hamp/exp_seed=${exp.seed}

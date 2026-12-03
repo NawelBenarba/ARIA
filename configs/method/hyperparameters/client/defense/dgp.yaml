@@ -1,0 +1,8 @@
+# ARIA Defense Config — DGP (Dual Gradient Pruning, Xue et al., AAAI'24)
+# =======================================================================
+# Used by the FL method src.defense.FL.dgp.DGP (Alg. 2): per layer, the top-k1 and
+# bottom-k2 fractions of the (error-feedback corrected) gradient are pruned before sending.
+
+name: dgp
+k1: 0.05  # fraction of largest-magnitude entries pruned per layer
+k2: 0.75  # fraction of smallest-magnitude entries pruned per layer

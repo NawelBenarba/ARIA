@@ -1,0 +1,22 @@
+# @package _global_
+
+defaults:
+  - /experiment/dsn2027/image/fairface/no_pruning.yaml
+  - override /hydra: dpsgd.yaml
+  - _self_
+
+method:
+  _target_: src.defense.ML.dpsgd.ArmletDPSGDAlgorithm
+  dpsgd:
+    # No published DP-SGD setting for FairFace (HAMP does not evaluate DP-SGD on images).
+    # Placeholders: choose noise_multiplier for a target epsilon.
+    noise_multiplier: 1.0
+    max_grad_norm: 1.0
+    delta: 1e-6
+    accountant: rdp
+    secure_mode: false
+    poisson_sampling: true
+    max_physical_batch_size: 32  # per-sample gradients of VGG11: process each logical batch in chunks
+  hyperparameters:
+    model:
+      _target_: src.method.hyperparameters.model.vgg_groupnorm.VGG11GroupNorm

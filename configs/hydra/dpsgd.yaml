@@ -1,0 +1,6 @@
+run:
+  dir: ${paths.root_dir}/outputs/dataset=${data.dataset.dataset_name}/scenario=ML/method=dpsgd/exp_seed=${exp.seed}
+
+sweep:
+  dir: ${paths.root_dir}/outputs/dataset=${data.dataset.dataset_name}/scenario=ML/
+  subdir: method=dpsgd/exp_seed=${exp.seed}

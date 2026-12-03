@@ -1,0 +1,5 @@
+dataset_name: AudioMNIST
+_target_: armlet.data.dataset.audio.load_${data.dataset.dataset_name}_dataset
+path: ${paths.data_dir}/${data.dataset.dataset_name}/raw_data
+num_classes: 10
+test_speakers: [56, 57, 58, 59, 60]

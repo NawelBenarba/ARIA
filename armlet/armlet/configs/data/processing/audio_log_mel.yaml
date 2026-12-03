@@ -1,0 +1,27 @@
+validate_audio_metadata:
+  _target_: armlet.data.processing.audio.validate_audio_metadata
+  _apply_directly_to_subdata_: True
+  num_classes: ${data.dataset.num_classes}
+
+preprocess_audio_data:
+  _target_: armlet.data.processing.audio.preprocess_audio_data
+  _apply_directly_to_subdata_: True
+  sample_rate: 16000
+  num_samples: 16000
+  allow_resample: True
+  allow_multichannel_to_mono: True
+  transforms:
+    - _target_: armlet.data.processing.transforms.WaveformNormalizer
+      normalization: peak
+    - _target_: torchaudio.transforms.MelSpectrogram
+      sample_rate: ${data.processing.preprocess_audio_data.sample_rate}
+      n_fft: 400
+      win_length: 400
+      hop_length: 160
+      f_min: 20.0
+      f_max: 8000.0
+      n_mels: 64
+      power: 2.0
+    - _target_: torchaudio.transforms.AmplitudeToDB
+      stype: power
+      top_db: 80.0

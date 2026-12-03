@@ -1,0 +1,6 @@
+run:
+  dir: ${paths.root_dir}/outputs/dataset=${data.dataset.dataset_name}/scenario=FL/method=no_pruning/exp_seed=${exp.seed}
+
+sweep:
+  dir: ${paths.root_dir}/outputs/dataset=${data.dataset.dataset_name}/scenario=FL/
+  subdir: method=no_pruning/exp_seed=${exp.seed}

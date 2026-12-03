@@ -1,0 +1,35 @@
+# @package _global_
+defaults:
+  - /method/hyperparameters/data_selection: random.yaml
+  - override /data/dataset: image/celeba.yaml
+  - override /data/processing: celeba.yaml
+  - override /method/hyperparameters/model: resnet18.yaml 
+  - override /method/hyperparameters/client/optimizer: sgd.yaml 
+  - override /method/hyperparameters/client/scheduler: cosine_lr.yaml
+  - override /eval: binary_only_global.yaml
+  - override /exp: gpu.yaml
+
+method:
+  _target_: armlet.FL_pipeline.data_selection.FL_algorithms.DataSelectionCentralizedFL
+
+  hyperparameters:
+
+    client:
+      batch_size: 32
+      local_epochs: 2
+      optimizer:
+        lr: 0.001
+        weight_decay: 1e-4
+        momentum: 0.9
+      scheduler:
+        T_max: 200
+        eta_min: 1.0e-6
+
+    data_selection:
+      client:
+        sampling_perc: 0.3
+        select_every: 1
+
+protocol:
+  n_clients: 5
+  n_rounds: 100

@@ -1,0 +1,4 @@
+dataset_name: Speech_commands
+_target_: armlet.data.dataset.audio.load_${data.dataset.dataset_name}_dataset
+path: ${paths.data_dir}/${data.dataset.dataset_name}/raw_data
+num_classes: 35

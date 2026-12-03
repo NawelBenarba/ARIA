@@ -1,0 +1,6 @@
+run:
+  dir: ${paths.root_dir}/outputs/dataset=${data.dataset.dataset_name}/scenario=ML/sparsity=${method.pruning.sparsity}/method=${method.pruning.pruner_name}_${method.hyperparameters.client.defense.name}/exp_seed=${exp.seed}
+
+sweep:
+  dir: ${paths.root_dir}/outputs/dataset=${data.dataset.dataset_name}/scenario=ML/
+  subdir: sparsity=${method.pruning.sparsity}/method=${method.pruning.pruner_name}_${method.hyperparameters.client.defense.name}/exp_seed=${exp.seed}

@@ -1,0 +1,17 @@
+# ARIA Defense Config — WeMeM (SWMR: Sliding Window + Memorization-based Regularization)
+# =====================================================================================
+# WeMeM's best defense technique.
+#
+# Requires the mem-scores of the client's training set, computed beforehand with
+#   python -m src.defense.ML.wemem_memscore +experiment=ML/<type>/<dataset>/no_pruning
+# and tau chosen from them with
+#   python -m src.defense.ML.wemem_tau -p <memscore_file>
+
+name: wemem
+memscore_file: ${paths.root_dir}/memscore/${data.dataset.dataset_name}_${keep_last_str:${method.hyperparameters.model._target_}}.csv
+mem_thre: 0.5         # tau: high-risk samples have mem-score >= tau. Set it in the dataset's experiment wemem.yaml
+width_ratio: 0.2222   # window width per class = width_ratio * n_c (2/9; then 4/9, 2/3 if the accuracy drop > 5 points)
+stride_factor: 1.0    # window stride per class = floor(n_c / t) * stride_factor
+fine_tuning_epochs: ${method.pruning.epochs}  # t: the window slides over the epochs of one pruning step
+lambda_g: ${oc.select:method.hyperparameters.client.optimizer.weight_decay,0}  # weight decay of the other samples (= standard training; 0 if the optimizer has none)
+lambda_r: 0.1         # weight decay of the high-risk samples

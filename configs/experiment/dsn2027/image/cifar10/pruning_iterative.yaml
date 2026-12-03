@@ -1,0 +1,19 @@
+# @package _global_
+
+# Iterative pruning (NNI AGPPruner): total_iteration x (prune → fine-tune `epochs` epochs).
+# Same total fine-tuning budget as pruning_oneshot.yaml (5 x 9 = 45 epochs).
+# In  addition to the configuration of pruning_oneshot.yaml, change the strategy, the number of epochs and total_iteration
+
+defaults:
+  - /experiment/dsn2027/image/cifar10/pruning_oneshot.yaml
+  
+method:
+  pruning:
+    strategy: agp
+    total_iteration: 5
+
+#hydra:
+#  sweeper:
+#    params:
+#      method.pruning.algorithm: l1_unstructured, l1_structured, l2_structured # herited from pruning_oneshot
+#      exp.seed: 1,2,3,4,5 # inherited from no_pruning

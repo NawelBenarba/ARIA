@@ -1,0 +1,32 @@
+# ====================> TO RUN THE plot_results.py script: <====================
+
+# Plot ALL experiments in outputs/ (same as before)
+python src/plotting/plot_results.py
+
+# Plot ONE specific experiment
+python src/plotting/plot_results.py -p outputs/dataset=Heart/pruning_l1_unstructured_v2_2026-09-22_14-29-07
+
+# Plot MULTIPLE specific experiments
+python src/plotting/plot_results.py \
+  -p outputs/dataset=Heart/pruning_l1_unstructured_v2_2026-09-22_14-29-07 \
+  -p outputs/dataset=KDD/pruning_l1_structured_v2_2026-09-22_17-48-44
+
+# Custom output directory for plots
+python src/plotting/plot_results.py -p outputs/dataset=Heart/pruning_... --plots-dir my_plots/
+(e.g )
+
+# Command to run armlet plotter:
+python src/plotting/plot_armlet.py
+
+# ====================> RUN A SINGLE EXPERIMENT: <=====python src/plotting/plot_results.py -p outputs/dataset=FairFace/baseline_new_config --max-epochs 180===============
+armlet +experiment=ML/tabular/heart/no_pruning
+
+# ====================> RUN A SINGLE EXPERIMENT (PRUNING): <====================
+armlet +experiment=ML/tabular/kdd/pruning_oneshot method/pruning=l2_structured_oneshot
+
+# ====================> Link with aria_results branch: <====================
+cd ARIA_DIR
+git worktree add -f results aria_results
+(results represent the entry point to the branch aria_results)
+(results is a folder that should be created in the aria repo)
+(And whenever we need ot push: cd ~/PhD_work/ARIA/aria/results and then git add etc...)

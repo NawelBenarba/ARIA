@@ -1,0 +1,30 @@
+# @package _global_
+
+defaults:
+  - /experiment/dsn2027/tabular/location/no_pruning.yaml
+  - override /hydra: dpsgd.yaml
+  - _self_
+
+protocol:
+  n_rounds: 30
+
+method:
+  _target_: src.defense.ML.dpsgd.ArmletDPSGDAlgorithm
+  dpsgd:
+    noise_multiplier: 2.91  
+    max_grad_norm: 3.0  
+    delta: 1e-6
+    accountant: rdp
+    secure_mode: false
+    poisson_sampling: true
+    max_physical_batch_size: 8
+  hyperparameters:
+    model:
+      _target_: src.method.hyperparameters.model.resnet_tabular.ResNetTabularGroupNorm
+      input_size: null
+      num_classes: null
+      n_blocks: 7
+      d_block: 1024
+      d_hidden_multiplier: 2.5500512512258164
+      dropout1: 0.18030587587314825
+      dropout2: 0.14432866023755503

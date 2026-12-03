@@ -1,0 +1,18 @@
+# @package _global_
+# In  addition to the configuration of pruning_oneshot.yaml, add the specific params for slim pruner
+
+defaults:
+  - /experiment/dsn2027/image/celeba/pruning_oneshot.yaml
+
+method:
+  pruning:
+    algorithm: slim
+    training_epochs: 10
+    scale: 0.0001
+    mode: global
+
+hydra:
+  sweeper:
+    params:
+      method.pruning.algorithm: slim
+#      exp.seed: 1,2,3,4,5 # herited from no_pruning

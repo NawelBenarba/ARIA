@@ -1,0 +1,4 @@
+dataset_name: Location
+_target_: armlet.data.dataset.tabular.load_${data.dataset.dataset_name}_dataset
+path: ${paths.data_dir}/Location/raw_data
+train_size: 0.8

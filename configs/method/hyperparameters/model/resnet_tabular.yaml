@@ -1,0 +1,17 @@
+# @package method.hyperparameters
+# in this script, the default config I chose is the one of the Heart DS
+
+defaults:
+  - default.yaml
+
+model:
+  _target_: src.method.hyperparameters.model.resnet_tabular.ResNetTabular
+  n_blocks: 6
+  d_block: 64
+  d_hidden_multiplier: 2.059816518331822
+  dropout1: 0.08173173595248927
+  dropout2: 0.14526034206433572
+
+client:
+  loss:
+    _target_: torch.nn.CrossEntropyLoss

@@ -1,0 +1,6 @@
+# Cosine annealing over the whole FL training: T_max = number of scheduler steps.
+# The client scheduler steps once per local epoch: n_rounds x local_epochs = 60 x 5
+# (to update with experiment/ML/image/{fairface,celeba}/FL_no_pruning.yaml)
+name: CosineAnnealingLR
+T_max: 300
+eta_min: 0.000001

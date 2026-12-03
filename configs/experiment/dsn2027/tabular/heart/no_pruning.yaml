@@ -1,0 +1,43 @@
+# @package _global_
+
+defaults:
+  - /experiment/dsn2027/tabular/default.yaml
+  - override /data/processing: tabular.yaml
+  - override /data/dataset: tabular/heart.yaml
+  - override /method/hyperparameters/client/optimizer: adam.yaml
+  - override /eval: binary_only_global.yaml
+  - override /method/hyperparameters/attack: shokri_celeba.yaml
+
+exp:
+  seed: 1
+  
+data:
+  seed: 707  # data seed (split/shuffling), distinct per dataset
+  dataset:
+    sensitive_attributes: []
+
+protocol:
+  n_rounds: 25
+
+method:
+  hyperparameters:
+
+    model:
+      n_blocks: 6
+      d_block: 64
+      d_hidden_multiplier: 2.059816518331822
+      dropout1: 0.08173173595248927
+      dropout2: 0.14526034206433572
+
+    client: 
+      batch_size: 256
+      optimizer:
+        lr: 0.0003733995895689393
+        weight_decay: 1.5634885171489102e-05
+      loss: 
+        _target_: torch.nn.BCEWithLogitsLoss
+
+#hydra:
+#  sweeper:
+#    params:
+#      exp.seed: 1,2,3,4,5

@@ -1,0 +1,28 @@
+# @package _global_
+
+defaults:
+  - /experiment/dsn2027/tabular/purchase/no_pruning.yaml
+  - override /hydra: hamp.yaml
+  - _self_
+
+protocol:
+  n_rounds: 70
+
+method:
+  hyperparameters:
+    client:
+      loss:
+        _target_: src.defense.ML.hamp_core.HAMPCrossEntropyLoss
+        entropy_fraction: 0.8
+        alpha: 0.01
+        step: 0.01
+        kl_reduction: reference_mean
+    server:
+      loss: ${method.hyperparameters.client.loss}
+    attack:
+      # Attack trained on HAMP-protected shadow outputs (as in the original HAMP code).
+      _target_: src.defense.ML.hamp_evaluator.HampShokriMIA
+      hamp_seed: ${exp.seed}
+      eval:
+        _target_: src.defense.ML.hamp_evaluator.HampMIAEvaluator
+        seed: ${exp.seed}

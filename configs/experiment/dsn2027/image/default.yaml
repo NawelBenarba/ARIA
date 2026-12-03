@@ -1,0 +1,7 @@
+# @package _global_
+# the image/default.yaml file contains the generic, common configuration for image datasets
+
+defaults:
+  - /experiment/dsn2027/default.yaml
+  - /data/loading: ML_static.yaml
+  - override /method/hyperparameters/model: vgg11.yaml

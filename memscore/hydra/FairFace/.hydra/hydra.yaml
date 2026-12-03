@@ -1,0 +1,183 @@
+hydra:
+  run:
+    dir: ${paths.root_dir}/memscore/hydra/${data.dataset.dataset_name}
+  sweep:
+    dir: ${paths.root_dir}/outputs/dataset=${data.dataset.dataset_name}/scenario=ML/
+    subdir: method=no_pruning/exp_seed=${exp.seed}
+  launcher:
+    _target_: hydra._internal.core_plugins.basic_launcher.BasicLauncher
+  sweeper:
+    _target_: hydra._internal.core_plugins.basic_sweeper.BasicSweeper
+    max_batch_size: null
+    params: null
+  help:
+    app_name: ${hydra.job.name}
+    header: '${hydra.help.app_name} is powered by Hydra.
+
+      '
+    footer: 'Powered by Hydra (https://hydra.cc)
+
+      Use --hydra-help to view Hydra specific help
+
+      '
+    template: '${hydra.help.header}
+
+      == Configuration groups ==
+
+      Compose your configuration from those groups (group=option)
+
+
+      $APP_CONFIG_GROUPS
+
+
+      == Config ==
+
+      Override anything in the config (foo.bar=value)
+
+
+      $CONFIG
+
+
+      ${hydra.help.footer}
+
+      '
+  hydra_help:
+    template: 'Hydra (${hydra.runtime.version})
+
+      See https://hydra.cc for more info.
+
+
+      == Flags ==
+
+      $FLAGS_HELP
+
+
+      == Configuration groups ==
+
+      Compose your configuration from those groups (For example, append hydra/job_logging=disabled
+      to command line)
+
+
+      $HYDRA_CONFIG_GROUPS
+
+
+      Use ''--cfg hydra'' to Show the Hydra config.
+
+      '
+    hydra_help: ???
+  hydra_logging:
+    version: 1
+    formatters:
+      simple:
+        format: '[%(asctime)s][HYDRA] %(message)s'
+    handlers:
+      console:
+        class: logging.StreamHandler
+        formatter: simple
+        stream: ext://sys.stdout
+    root:
+      level: INFO
+      handlers:
+      - console
+    loggers:
+      logging_example:
+        level: DEBUG
+    disable_existing_loggers: false
+  job_logging:
+    version: 1
+    formatters:
+      simple:
+        format: '[%(asctime)s][%(name)s][%(levelname)s] - %(message)s'
+    handlers:
+      console:
+        class: logging.StreamHandler
+        formatter: simple
+        stream: ext://sys.stdout
+      file:
+        class: logging.FileHandler
+        formatter: simple
+        filename: ${hydra.runtime.output_dir}/${hydra.job.name}.log
+    root:
+      level: INFO
+      handlers:
+      - console
+      - file
+    disable_existing_loggers: false
+  env: {}
+  mode: RUN
+  searchpath: []
+  callbacks: {}
+  output_subdir: .hydra
+  overrides:
+    hydra:
+    - hydra.run.dir=${paths.root_dir}/memscore/hydra/${data.dataset.dataset_name}
+    - hydra.mode=RUN
+    task:
+    - +experiment=dsn2027/image/fairface/no_pruning
+  job:
+    name: wemem_memscore
+    chdir: null
+    override_dirname: +experiment=dsn2027/image/fairface/no_pruning
+    id: ???
+    num: ???
+    config_name: federation
+    env_set: {}
+    env_copy: []
+    config:
+      override_dirname:
+        kv_sep: '='
+        item_sep: ','
+        exclude_keys: []
+  runtime:
+    version: 1.3.2
+    version_base: '1.3'
+    cwd: /home2/telhajjar/PhD_work/ARIA/aria
+    config_sources:
+    - path: hydra.conf
+      schema: pkg
+      provider: hydra
+    - path: armlet.configs
+      schema: pkg
+      provider: main
+    - path: configs
+      schema: file
+      provider: project
+    - path: ''
+      schema: structured
+      provider: schema
+    output_dir: /home2/telhajjar/PhD_work/ARIA/aria/memscore/hydra/FairFace
+    choices:
+      experiment: dsn2027/image/fairface/no_pruning
+      data/loading: ML_static.yaml
+      method/hyperparameters/attack: shokri_celeba.yaml
+      save: last_round.yaml
+      logger: aria.yaml
+      eval: binary_only_global.yaml
+      method: default.yaml
+      method/hyperparameters: default.yaml
+      method/hyperparameters/model: vgg11.yaml
+      method/hyperparameters/server: default.yaml
+      method/hyperparameters/client: default.yaml
+      method/hyperparameters/client/scheduler: cosine_lr_ML.yaml
+      method/hyperparameters/client/optimizer: sgd.yaml
+      protocol: default.yaml
+      exp: gpu.yaml
+      data: default.yaml
+      data/others: default
+      data/processing: fairface.yaml
+      data/splitter: shadow.yaml
+      data/splitter/distribution: iid.yaml
+      data/dataset: image/fairface.yaml
+      paths: default.yaml
+      hydra: no_pruning.yaml
+      armlet: federation.yaml
+      hydra/env: default
+      hydra/callbacks: null
+      hydra/job_logging: default
+      hydra/hydra_logging: default
+      hydra/hydra_help: default
+      hydra/help: default
+      hydra/sweeper: basic
+      hydra/launcher: basic
+      hydra/output: default
+  verbose: false
